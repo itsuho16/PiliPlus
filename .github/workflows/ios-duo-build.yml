@@ -21,7 +21,7 @@ jobs:
       - name: Select Xcode 27
         run: |
           ls /Applications | grep -i xcode || true
-          sudo xcode-select -s "$(ls -d /Applications/Xcode_27*.app /Applications/Xcode.app 2>/dev/null | head -1)"
+          sudo xcode-select -s "$(ls -d /Applications/Xcode_27*.app /Applications/Xcode.app 2>/dev/null | sort -V | tail -1)"
           xcodebuild -version
 
       - name: Setup flutter
